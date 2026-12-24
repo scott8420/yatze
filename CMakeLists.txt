@@ -115,7 +115,13 @@ target_compile_definitions(yatze PRIVATE
 # in the gresource); install is only for the app grid.
 include(GNUInstallDirs)
 install(TARGETS yatze RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES resources/${YATZE_APP_ID}.desktop
+# The launcher's Exec is the FULL path to the installed binary: GNOME hides a
+# launcher whose program it can't find on its own PATH -- and the desktop's
+# PATH often lacks ~/.local/bin even when the terminal's has it -- so a bare
+# "Exec=yatze" left the game out of the app grid.
+configure_file(resources/${YATZE_APP_ID}.desktop.in
+               ${CMAKE_CURRENT_BINARY_DIR}/${YATZE_APP_ID}.desktop @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${YATZE_APP_ID}.desktop
         DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES resources/${YATZE_APP_ID}.svg
         DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

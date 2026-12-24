@@ -22,7 +22,9 @@ fi
 cmake -B build-release -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX"
 cmake --build build-release -- -j"$(nproc)"
 cmake --install build-release
-command -v gtk4-update-icon-cache >/dev/null && gtk4-update-icon-cache -q -t -f "$PREFIX/share/icons/hicolor" || true
+for c in gtk4-update-icon-cache gtk-update-icon-cache; do   # Fedora / Ubuntu name it either way
+    if command -v "$c" >/dev/null; then "$c" -q -t -f "$PREFIX/share/icons/hicolor" || true; break; fi
+done
 command -v update-desktop-database >/dev/null && update-desktop-database -q "$PREFIX/share/applications" || true
 echo ""
 echo "Installed to $PREFIX. Yatzé! is in the GNOME overview (search \"Yatze\" or \"dice\")."

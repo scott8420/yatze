@@ -10,6 +10,8 @@ rm -fv "$PREFIX/bin/yatze" \
        "$PREFIX/share/icons/hicolor/scalable/apps/$ID.svg" \
        "$PREFIX/share/icons/hicolor/symbolic/apps/$ID-symbolic.svg" \
        "$PREFIX/share/metainfo/$ID.metainfo.xml"
-command -v gtk4-update-icon-cache >/dev/null && gtk4-update-icon-cache -q -t -f "$PREFIX/share/icons/hicolor" || true
+for c in gtk4-update-icon-cache gtk-update-icon-cache; do   # Fedora / Ubuntu name it either way
+    if command -v "$c" >/dev/null; then "$c" -q -t -f "$PREFIX/share/icons/hicolor" || true; break; fi
+done
 command -v update-desktop-database >/dev/null && update-desktop-database -q "$PREFIX/share/applications" || true
 echo "Yatzé! removed from $PREFIX."
